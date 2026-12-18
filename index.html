@@ -56,9 +56,70 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @keyframes burst{0%{opacity:0;transform:translateY(10px) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translateY(-170px) scale(1.25) rotate(100deg)}}
 @media(max-width:600px){.rules{grid-template-columns:1fr}main{padding-top:24px}.card{padding:25px 18px}.copy{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* NEXORA signature envelope experience */
+body{background:radial-gradient(ellipse at 50% 8%,#3b285c 0%,#171126 42%,#07060d 100%)}
+.brand{letter-spacing:2.5px;color:#e4d8ff}
+.card{border-radius:30px;border-color:#d8bd795c;background:linear-gradient(145deg,#241a37f5,#100e1bfa 72%);box-shadow:0 30px 100px #000b,0 0 55px #9b75ff18,inset 0 1px #fff3}
+.card:before{border-color:#d9bd7950;border-radius:22px;inset:12px}
+.mark{border-radius:50%;border-color:#d7b96c;background:radial-gradient(circle,#8261b633,#42c9bb12);box-shadow:0 0 35px #c9a75c22;color:#f4e7c5}
+.rule-card{border-color:#c9ac7040;background:linear-gradient(145deg,#211a30e8,#11101cf0);box-shadow:inset 0 1px #fff1;transition:transform .25s,border-color .25s}
+.rule-card:hover{transform:translateY(-4px);border-color:#d8bd79a0}
+.primary{background:linear-gradient(120deg,#f1dfb1,#c9a75c 55%,#f5e5bd);box-shadow:0 9px 30px #c5a35b35}
+.secondary{border-color:#8b79bd;background:#ffffff0a}
+.envelope-scene{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#34234f 0%,#100d1d 55%,#05040a 100%);transition:opacity .9s ease,visibility .9s ease;overflow:hidden}
+.envelope-scene:before{content:"";position:absolute;inset:0;opacity:.2;background-image:radial-gradient(#e7d5a8 0.7px,transparent .9px);background-size:29px 29px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.envelope-scene.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-wrap{position:relative;width:min(470px,88vw);text-align:center;z-index:1}
+.envelope-brand{font-size:11px;letter-spacing:4px;color:#e5d4a6;margin-bottom:38px}
+.envelope-kicker{color:#9de8df;font-size:12px;letter-spacing:1.5px;margin-bottom:12px}
+.envelope-heading{font-size:clamp(25px,6vw,38px);font-weight:900;color:#fff;margin:0 0 12px;text-shadow:0 0 35px #a98bff66}
+.envelope-caption{font-size:13px;color:#c9c0d9;margin:0 0 34px}
+.envelope{position:relative;width:min(390px,82vw);height:240px;margin:0 auto 27px;perspective:1100px;filter:drop-shadow(0 28px 38px #0009)}
+.env-back{position:absolute;inset:0;border:1px solid #d8bd796e;border-radius:13px;background:linear-gradient(145deg,#3a2b50,#171322 78%);overflow:hidden}
+.env-back:after{content:"";position:absolute;inset:12px;border:1px solid #d8bd7940;border-radius:7px}
+.env-letter{position:absolute;z-index:2;left:7%;width:86%;height:88%;bottom:5%;padding:23px 14px 10px;background:linear-gradient(160deg,#fff9e9,#e8ddc4);border-radius:5px;color:#30243b;box-shadow:0 4px 22px #0005;transition:transform 1.15s cubic-bezier(.2,.75,.2,1),bottom 1.15s;}
+.env-letter:before{content:"";position:absolute;inset:9px;border:1px solid #b69a61;pointer-events:none}
+.env-letter small{display:block;color:#927447;font-size:9px;letter-spacing:2px;margin-top:12px}
+.env-letter strong{display:block;font-size:24px;margin:12px 0 4px;color:#30223d}
+.env-letter span{font-size:11px;color:#76624b}
+.env-pocket{position:absolute;z-index:3;inset:0;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#5b456f,#21172f 70%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border:1px solid #d8bd796e}
+.env-pocket:before,.env-pocket:after{content:"";position:absolute;inset:0}
+.env-pocket:before{background:linear-gradient(35deg,#241a35 0 49.5%,transparent 50%),linear-gradient(-35deg,#342344 0 49.5%,transparent 50%)}
+.env-flap{position:absolute;z-index:4;left:0;top:0;width:100%;height:58%;background:linear-gradient(155deg,#a78b62,#4b385c 65%,#30213f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;filter:drop-shadow(0 5px 4px #0005)}
+.env-seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#f8e9bf;font-size:22px;background:radial-gradient(circle at 35% 30%,#d9c38b,#8e6a38 65%,#4e3829);border:2px solid #f0dca8;box-shadow:0 3px 14px #0007;transition:opacity .3s,transform .4s}
+.open-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid #f0dca8;color:#24182e;background:linear-gradient(120deg,#f3e3b8,#c5a15b);padding:14px 28px;border-radius:999px;font:800 14px Vazirmatn,Tahoma,sans-serif;box-shadow:0 8px 35px #c5a15b35;cursor:pointer;transition:transform .2s,filter .2s}
+.open-btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.open-hint{font-size:11px;color:#9287a7;margin-top:17px}
+.envelope-scene.opened .env-flap{transform:rotateX(180deg)}
+.envelope-scene.opened .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.envelope-scene.opened .env-letter{transform:translateY(-115px);bottom:8%}
+.envelope-scene.opened .envelope-wrap{animation:welcomeOut 1.1s ease 1.25s both}
+@keyframes welcomeOut{to{transform:translateY(-25px);opacity:0}}
+@media(max-width:480px){.envelope{height:205px}.env-letter strong{font-size:21px}.envelope-brand{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){.envelope-scene,.env-flap,.env-letter,.envelope-wrap{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="envelope-scene" id="envelopeScene" role="dialog" aria-label="دعوت‌نامه اختصاصی NEXORA CONNECT">
+  <div class="envelope-wrap">
+    <div class="envelope-brand">NEXORA CONNECT &nbsp; ✦ &nbsp; PRIVATE EDITION</div>
+    <div class="envelope-kicker">AN INVITATION SEALED FOR YOU</div>
+    <h1 class="envelope-heading">یک دعوت ویژه برای محمدعلی</h1>
+    <p class="envelope-caption">نامه‌ای از زهرا · درباره‌ی آینده‌ی NEXORA CONNECT</p>
+    <div class="envelope" aria-hidden="true">
+      <div class="env-back"></div>
+      <div class="env-letter"><small>NEXORA CONNECT · PERSONAL LETTER</small><strong>محمدعلی ظاهرنیا</strong><span>دعوت به ساختن یک مسیر مشترک</span></div>
+      <div class="env-pocket"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">N<span style="color:#b9eee5">X</span></div>
+    </div>
+    <button class="open-btn" id="openInvitation">گشودن دعوت‌نامه <span>✦</span></button>
+    <div class="open-hint">برای دیدن پیام، پاکت را باز کن</div>
+  </div>
+</div>
+
 <div class="glow one"></div><div class="glow two"></div>
 <main>
   <div class="brand">NEXORA CONNECT <span>✦</span> PARTNERSHIP INVITATION</div>
@@ -124,6 +185,13 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
   <footer class="foot">NEXORA CONNECT · Think Forward. Build Together.</footer>
 </main>
 <script>
+
+const envelopeScene=document.getElementById('envelopeScene');
+document.getElementById('openInvitation').addEventListener('click',()=>{
+ envelopeScene.classList.add('opened');
+ window.setTimeout(()=>{envelopeScene.classList.add('dismiss');window.scrollTo({top:0,behavior:'smooth'});},1900);
+});
+
 const response=document.getElementById('response');
 const title=document.getElementById('responseTitle');
 const text=document.getElementById('responseText');
